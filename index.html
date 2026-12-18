@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CanteenQ – Campus Canteen Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Order food from the campus canteen, skip the queue. Works offline.">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CanteenQ">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🍛</span><div><h1>CanteenQ</h1><p>Skip the queue. Eat on time.</p></div></div>
+    <div class="top-actions">
+      <span id="netBadge" class="badge online" role="status" aria-live="polite">Online</span>
+      <button id="installBtn" class="btn-install" hidden>Install</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- MENU -->
+    <section id="view-menu" class="view active" aria-label="Menu">
+      <div class="chips" id="chips"></div>
+      <div id="menuGrid" class="grid"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="view-cart" class="view" aria-label="Cart">
+      <h2>Your Cart</h2>
+      <div id="cartList"></div>
+      <div id="cartFooter" class="cart-footer"></div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="view-orders" class="view" aria-label="Orders">
+      <h2>My Orders</h2>
+      <div id="orderList"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <button data-view="menu" class="active"><span>🍽️</span>Menu</button>
+    <button data-view="cart"><span>🛒</span>Cart<i id="cartCount" hidden>0</i></button>
+    <button data-view="orders"><span>🧾</span>Orders</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
